@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    const form = document.getElementByID('form')
+    const firstname_input = document.getElementByID('firstname-input')
+    const email_input = document.getElementByID('email-input')
+    const password_input = document.getElementByID('password-input')
+    const repeat_password_input = document.getElementByID('repeat-password-input')
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault()
+
+        const firstname = firstname_input.value
+        const email = email_input.value
+        const password = password_input.value
+        const repeat_password = repeat_password_input.value
+
+        if(password !== repeat_password){
+            alert("Passwords do not match")
+            return
+        }
+
+        const user = {
+            firstname,
+            email,
+            password
+        }
+
+        let users = localStorage.getItem('users')
+        if(users){
+            users = JSON.parse(users)
+        } else {
+            users = []
+        }
+
+        const userExists = users.some(u => u.email === email)
+        if(userExists){
+            alert("User already exists")
+            return
+        }
+
+        users.push(user)
+        localStorage.setItem('users', JSON.stringify(users))
+        alert("Signup successful")
+        form.reset()
+    })
+  </script>
+  <title>Signup</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("bg.jpg") no-repeat center center fixed;
+      background-size: cover;   
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .wrapper {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      width: 350px;
+      text-align: center;
+    }
+
+    .wrapper h1 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #333;
+    }
+
+    form div {
+      display: flex;
+      align-items: center;
+      background: #f1f1f1;
+      margin: 12px 0;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    form label {
+      margin-right: 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    form input {
+      border: none;
+      outline: none;
+      background: transparent;
+      flex: 1;
+      font-size: 16px;
+      padding: 8px;
+      color: #333;
+    }
+
+    form input::placeholder {
+      color: #888;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      background: #4e54c8;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #3b40a0;
+    }
+
+    @media (max-width: 1100px){
+        .wrapper {
+            width: min (600px, 100%);
+            border-radius: 0;
+                }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <h1>Signup</h1>
+    <form id = "form">
+      <div>
+        <label for="firstname-input">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#666"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Z"/></svg>
+        </label>
+        <input required type="text" name="firstname" id="firstname-input" placeholder="Firstname">
+      </div>
+      <div>
+        <label for="email-input">
+          <span>@</span>
+        </label>
+        <input required type="email" name="email" id="email-input" placeholder="Email">
+      </div>
+      <div>
+        <label for="password-input">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#666"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm240-200q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z"/></svg>
+        </label>
+        <input required type="password" name="password" id="password-input" placeholder="Password">
+      </div>
+      <div>
+        <label for="repeat-password-input">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#666"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm240-200q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z"/></svg>
+        </label>
+        <input required type="password" name="repeat-password" id="repeat-password-input" placeholder="Repeat Password">
+      </div>
+      <button type="submit">Signup</button>
+      <p>Already have an account? <a href="login.html">Login</a></p>
+    </form>
+  </div>
+</body>
+</html>
